@@ -2,6 +2,9 @@
   <Folder Name="/src/">
     <Project Path="src/Spinneret.Queue.Sql/Spinneret.Queue.Sql.csproj" />
     <Project Path="src/Spinneret.Scheduler.Sql/Spinneret.Scheduler.Sql.csproj" />
+    <Project Path="src/Spinneret.EventSourcing/Spinneret.EventSourcing.csproj" />
+    <Project Path="src/Spinneret.EventSourcing.Firestore/Spinneret.EventSourcing.Firestore.csproj" />
+    <Project Path="src/Spinneret.EventSourcing.Testing/Spinneret.EventSourcing.Testing.csproj" />
     <Project Path="src\Spinneret.Functional\Spinneret.Functional.csproj" />
     <Project Path="src\Spinneret.Mediator\Spinneret.Mediator.csproj" />
     <Project Path="src\Spinneret.Parsing\Spinneret.Parsing.csproj" />
@@ -25,6 +28,8 @@
     <Project Path="tests/Spinneret.Queue.Postgres.Tests/Spinneret.Queue.Postgres.Tests.csproj" />
     <Project Path="tests/Spinneret.Scheduler.Sql.Tests/Spinneret.Scheduler.Sql.Tests.csproj" />
     <Project Path="tests/Spinneret.Scheduler.Postgres.Tests/Spinneret.Scheduler.Postgres.Tests.csproj" />
+    <Project Path="tests/Spinneret.EventSourcing.Tests/Spinneret.EventSourcing.Tests.csproj" />
+    <Project Path="tests/Spinneret.EventSourcing.Firestore.Tests/Spinneret.EventSourcing.Firestore.Tests.csproj" />
     <Project Path="tests\Spinneret.Functional.Tests\Spinneret.Functional.Tests.csproj" />
     <Project Path="tests\Spinneret.Mediator.Tests\Spinneret.Mediator.Tests.csproj" />
     <Project Path="tests\Spinneret.Parsing.Tests\Spinneret.Parsing.Tests.csproj" />

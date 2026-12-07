@@ -1,0 +1,120 @@
+#nullable enable
+override Spinneret.EventSourcing.Testing.Conformance.ConformanceCase.Equals(object? obj) -> bool
+override Spinneret.EventSourcing.Testing.Conformance.ConformanceCase.GetHashCode() -> int
+override Spinneret.EventSourcing.Testing.Conformance.ConformanceCase.ToString() -> string!
+override Spinneret.EventSourcing.Testing.Conformance.CounterCodec.Decode(Spinneret.EventSourcing.EncodedEvent! encoded) -> Spinneret.EventSourcing.Testing.Conformance.CounterEvent
+override Spinneret.EventSourcing.Testing.Conformance.CounterCodec.Encode(Spinneret.EventSourcing.Testing.Conformance.CounterEvent event) -> Spinneret.EventSourcing.EncodedEvent!
+override Spinneret.EventSourcing.Testing.Conformance.CounterView.Equals(object? obj) -> bool
+override Spinneret.EventSourcing.Testing.Conformance.CounterView.GetHashCode() -> int
+override Spinneret.EventSourcing.Testing.Conformance.CounterView.ToString() -> string!
+override Spinneret.EventSourcing.Testing.Conformance.Counting.Equals(object? obj) -> bool
+override Spinneret.EventSourcing.Testing.Conformance.Counting.GetHashCode() -> int
+override Spinneret.EventSourcing.Testing.Conformance.Counting.ToString() -> string!
+override Spinneret.EventSourcing.Testing.Conformance.Incremented.Equals(object? obj) -> bool
+override Spinneret.EventSourcing.Testing.Conformance.Incremented.GetHashCode() -> int
+override Spinneret.EventSourcing.Testing.Conformance.Incremented.ToString() -> string!
+override Spinneret.EventSourcing.Testing.Conformance.Reset.Equals(object? obj) -> bool
+override Spinneret.EventSourcing.Testing.Conformance.Reset.GetHashCode() -> int
+override Spinneret.EventSourcing.Testing.Conformance.Reset.ToString() -> string!
+override Spinneret.EventSourcing.Testing.Conformance.Untouched.Equals(object? obj) -> bool
+override Spinneret.EventSourcing.Testing.Conformance.Untouched.GetHashCode() -> int
+override Spinneret.EventSourcing.Testing.Conformance.Untouched.ToString() -> string!
+Spinneret.EventSourcing.Testing.Conformance.ConformanceCase
+Spinneret.EventSourcing.Testing.Conformance.ConformanceCase.<Clone>$() -> Spinneret.EventSourcing.Testing.Conformance.ConformanceCase!
+Spinneret.EventSourcing.Testing.Conformance.ConformanceCase.ConformanceCase(string! Name, System.Func<Spinneret.EventSourcing.Testing.Conformance.IEventStoreFixture!, System.Threading.Tasks.Task!>! RunAsync) -> void
+Spinneret.EventSourcing.Testing.Conformance.ConformanceCase.Deconstruct(out string! Name, out System.Func<Spinneret.EventSourcing.Testing.Conformance.IEventStoreFixture!, System.Threading.Tasks.Task!>! RunAsync) -> void
+Spinneret.EventSourcing.Testing.Conformance.ConformanceCase.Equals(Spinneret.EventSourcing.Testing.Conformance.ConformanceCase? other) -> bool
+Spinneret.EventSourcing.Testing.Conformance.ConformanceCase.Name.get -> string!
+Spinneret.EventSourcing.Testing.Conformance.ConformanceCase.Name.init -> void
+Spinneret.EventSourcing.Testing.Conformance.ConformanceCase.RunAsync.get -> System.Func<Spinneret.EventSourcing.Testing.Conformance.IEventStoreFixture!, System.Threading.Tasks.Task!>!
+Spinneret.EventSourcing.Testing.Conformance.ConformanceCase.RunAsync.init -> void
+Spinneret.EventSourcing.Testing.Conformance.ConformanceException
+Spinneret.EventSourcing.Testing.Conformance.ConformanceException.ConformanceException(string! message) -> void
+Spinneret.EventSourcing.Testing.Conformance.Counter
+Spinneret.EventSourcing.Testing.Conformance.Counter.Counter() -> void
+Spinneret.EventSourcing.Testing.Conformance.CounterCodec
+Spinneret.EventSourcing.Testing.Conformance.CounterCodec.CounterCodec() -> void
+Spinneret.EventSourcing.Testing.Conformance.CounterError
+Spinneret.EventSourcing.Testing.Conformance.CounterError.ChangedMeanwhile = 2 -> Spinneret.EventSourcing.Testing.Conformance.CounterError
+Spinneret.EventSourcing.Testing.Conformance.CounterError.NothingToReset = 1 -> Spinneret.EventSourcing.Testing.Conformance.CounterError
+Spinneret.EventSourcing.Testing.Conformance.CounterError.NotPositive = 0 -> Spinneret.EventSourcing.Testing.Conformance.CounterError
+Spinneret.EventSourcing.Testing.Conformance.CounterEvent
+Spinneret.EventSourcing.Testing.Conformance.CounterEvent.CounterEvent() -> void
+Spinneret.EventSourcing.Testing.Conformance.CounterEvent.CounterEvent(Spinneret.EventSourcing.Testing.Conformance.Incremented! value) -> void
+Spinneret.EventSourcing.Testing.Conformance.CounterEvent.CounterEvent(Spinneret.EventSourcing.Testing.Conformance.Reset! value) -> void
+Spinneret.EventSourcing.Testing.Conformance.CounterEvent.Value.get -> object?
+Spinneret.EventSourcing.Testing.Conformance.CounterState
+Spinneret.EventSourcing.Testing.Conformance.CounterState.CounterState() -> void
+Spinneret.EventSourcing.Testing.Conformance.CounterState.CounterState(Spinneret.EventSourcing.Testing.Conformance.Counting! value) -> void
+Spinneret.EventSourcing.Testing.Conformance.CounterState.CounterState(Spinneret.EventSourcing.Testing.Conformance.Untouched! value) -> void
+Spinneret.EventSourcing.Testing.Conformance.CounterState.Value.get -> object?
+Spinneret.EventSourcing.Testing.Conformance.CounterView
+Spinneret.EventSourcing.Testing.Conformance.CounterView.<Clone>$() -> Spinneret.EventSourcing.Testing.Conformance.CounterView!
+Spinneret.EventSourcing.Testing.Conformance.CounterView.CounterView(int Total, long Revision) -> void
+Spinneret.EventSourcing.Testing.Conformance.CounterView.Deconstruct(out int Total, out long Revision) -> void
+Spinneret.EventSourcing.Testing.Conformance.CounterView.Equals(Spinneret.EventSourcing.Testing.Conformance.CounterView? other) -> bool
+Spinneret.EventSourcing.Testing.Conformance.CounterView.Revision.get -> long
+Spinneret.EventSourcing.Testing.Conformance.CounterView.Revision.init -> void
+Spinneret.EventSourcing.Testing.Conformance.CounterView.Total.get -> int
+Spinneret.EventSourcing.Testing.Conformance.CounterView.Total.init -> void
+Spinneret.EventSourcing.Testing.Conformance.Counting
+Spinneret.EventSourcing.Testing.Conformance.Counting.<Clone>$() -> Spinneret.EventSourcing.Testing.Conformance.Counting!
+Spinneret.EventSourcing.Testing.Conformance.Counting.Counting(int Total) -> void
+Spinneret.EventSourcing.Testing.Conformance.Counting.Deconstruct(out int Total) -> void
+Spinneret.EventSourcing.Testing.Conformance.Counting.Equals(Spinneret.EventSourcing.Testing.Conformance.Counting? other) -> bool
+Spinneret.EventSourcing.Testing.Conformance.Counting.Total.get -> int
+Spinneret.EventSourcing.Testing.Conformance.Counting.Total.init -> void
+Spinneret.EventSourcing.Testing.Conformance.EventStoreConformance
+Spinneret.EventSourcing.Testing.Conformance.IEventStoreFixture
+Spinneret.EventSourcing.Testing.Conformance.IEventStoreFixture.Committed(string! key) -> System.Collections.Generic.IReadOnlyList<Spinneret.EventSourcing.StreamChange<string!, Spinneret.EventSourcing.Testing.Conformance.CounterState, Spinneret.EventSourcing.Testing.Conformance.CounterEvent>!>!
+Spinneret.EventSourcing.Testing.Conformance.IEventStoreFixture.DropReadModelAsync(string! key) -> System.Threading.Tasks.Task!
+Spinneret.EventSourcing.Testing.Conformance.IEventStoreFixture.ReadModelAsync(string! key) -> System.Threading.Tasks.Task<Spinneret.EventSourcing.Testing.Conformance.CounterView?>!
+Spinneret.EventSourcing.Testing.Conformance.IEventStoreFixture.Store.get -> Spinneret.EventSourcing.IEventStore<string!, Spinneret.EventSourcing.Testing.Conformance.CounterState, Spinneret.EventSourcing.Testing.Conformance.CounterEvent>!
+Spinneret.EventSourcing.Testing.Conformance.Incremented
+Spinneret.EventSourcing.Testing.Conformance.Incremented.<Clone>$() -> Spinneret.EventSourcing.Testing.Conformance.Incremented!
+Spinneret.EventSourcing.Testing.Conformance.Incremented.By.get -> int
+Spinneret.EventSourcing.Testing.Conformance.Incremented.By.init -> void
+Spinneret.EventSourcing.Testing.Conformance.Incremented.Deconstruct(out int By) -> void
+Spinneret.EventSourcing.Testing.Conformance.Incremented.Equals(Spinneret.EventSourcing.Testing.Conformance.Incremented? other) -> bool
+Spinneret.EventSourcing.Testing.Conformance.Incremented.Incremented(int By) -> void
+Spinneret.EventSourcing.Testing.Conformance.Reset
+Spinneret.EventSourcing.Testing.Conformance.Reset.<Clone>$() -> Spinneret.EventSourcing.Testing.Conformance.Reset!
+Spinneret.EventSourcing.Testing.Conformance.Reset.Equals(Spinneret.EventSourcing.Testing.Conformance.Reset? other) -> bool
+Spinneret.EventSourcing.Testing.Conformance.Reset.Reset() -> void
+Spinneret.EventSourcing.Testing.Conformance.Untouched
+Spinneret.EventSourcing.Testing.Conformance.Untouched.<Clone>$() -> Spinneret.EventSourcing.Testing.Conformance.Untouched!
+Spinneret.EventSourcing.Testing.Conformance.Untouched.Equals(Spinneret.EventSourcing.Testing.Conformance.Untouched? other) -> bool
+Spinneret.EventSourcing.Testing.Conformance.Untouched.Untouched() -> void
+Spinneret.EventSourcing.Testing.EventCodecs
+Spinneret.EventSourcing.Testing.InMemoryEventStore<TAggregate, TKey, TState, TEvent>
+Spinneret.EventSourcing.Testing.InMemoryEventStore<TAggregate, TKey, TState, TEvent>.ExecuteAsync<TError>(TKey key, System.Func<Spinneret.EventSourcing.Versioned<TState>!, Spinneret.EventSourcing.Decision<TEvent, TError>>! decide, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<Spinneret.Functional.Result<Spinneret.EventSourcing.Versioned<TState>!, TError>!>!
+Spinneret.EventSourcing.Testing.InMemoryEventStore<TAggregate, TKey, TState, TEvent>.Given(TKey key, params System.Collections.Generic.IEnumerable<TEvent>! events) -> Spinneret.EventSourcing.Versioned<TState>!
+Spinneret.EventSourcing.Testing.InMemoryEventStore<TAggregate, TKey, TState, TEvent>.InMemoryEventStore(Spinneret.EventSourcing.IEventCodec<TEvent>? codec = null, System.Action<TKey, System.Collections.Generic.IReadOnlyList<Spinneret.EventSourcing.Recorded<TEvent>!>?>? project = null, System.Action<Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>!>? onCommitted = null) -> void
+Spinneret.EventSourcing.Testing.InMemoryEventStore<TAggregate, TKey, TState, TEvent>.Keys.get -> System.Collections.Generic.IReadOnlyList<TKey>!
+Spinneret.EventSourcing.Testing.InMemoryEventStore<TAggregate, TKey, TState, TEvent>.LoadAsync(TKey key, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<Spinneret.EventSourcing.Versioned<TState>!>!
+Spinneret.EventSourcing.Testing.InMemoryEventStore<TAggregate, TKey, TState, TEvent>.PurgeAsync(TKey key, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
+Spinneret.EventSourcing.Testing.InMemoryEventStore<TAggregate, TKey, TState, TEvent>.ReadAsync(TKey key, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Spinneret.EventSourcing.Recorded<TEvent>!>!>!
+Spinneret.EventSourcing.Testing.InMemoryEventStore<TAggregate, TKey, TState, TEvent>.RebuildAsync(TKey key, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
+Spinneret.EventSourcing.Testing.UnionCases
+static Spinneret.EventSourcing.Testing.Conformance.ConformanceCase.operator !=(Spinneret.EventSourcing.Testing.Conformance.ConformanceCase? left, Spinneret.EventSourcing.Testing.Conformance.ConformanceCase? right) -> bool
+static Spinneret.EventSourcing.Testing.Conformance.ConformanceCase.operator ==(Spinneret.EventSourcing.Testing.Conformance.ConformanceCase? left, Spinneret.EventSourcing.Testing.Conformance.ConformanceCase? right) -> bool
+static Spinneret.EventSourcing.Testing.Conformance.Counter.Evolve(Spinneret.EventSourcing.Testing.Conformance.CounterState state, Spinneret.EventSourcing.Testing.Conformance.CounterEvent event) -> Spinneret.EventSourcing.Testing.Conformance.CounterState
+static Spinneret.EventSourcing.Testing.Conformance.Counter.Increment(Spinneret.EventSourcing.Versioned<Spinneret.EventSourcing.Testing.Conformance.CounterState>! counter, params int[]! by) -> Spinneret.EventSourcing.Decision<Spinneret.EventSourcing.Testing.Conformance.CounterEvent, Spinneret.EventSourcing.Testing.Conformance.CounterError>
+static Spinneret.EventSourcing.Testing.Conformance.Counter.Initial.get -> Spinneret.EventSourcing.Testing.Conformance.CounterState
+static Spinneret.EventSourcing.Testing.Conformance.Counter.ResetTo0(Spinneret.EventSourcing.Versioned<Spinneret.EventSourcing.Testing.Conformance.CounterState>! counter, long expectedVersion) -> Spinneret.EventSourcing.Decision<Spinneret.EventSourcing.Testing.Conformance.CounterEvent, Spinneret.EventSourcing.Testing.Conformance.CounterError>
+static Spinneret.EventSourcing.Testing.Conformance.Counter.Total(Spinneret.EventSourcing.Testing.Conformance.CounterState state) -> int
+static Spinneret.EventSourcing.Testing.Conformance.CounterView.Of(System.Collections.Generic.IReadOnlyList<Spinneret.EventSourcing.Recorded<Spinneret.EventSourcing.Testing.Conformance.CounterEvent>!>! history) -> Spinneret.EventSourcing.Testing.Conformance.CounterView!
+static Spinneret.EventSourcing.Testing.Conformance.CounterView.operator !=(Spinneret.EventSourcing.Testing.Conformance.CounterView? left, Spinneret.EventSourcing.Testing.Conformance.CounterView? right) -> bool
+static Spinneret.EventSourcing.Testing.Conformance.CounterView.operator ==(Spinneret.EventSourcing.Testing.Conformance.CounterView? left, Spinneret.EventSourcing.Testing.Conformance.CounterView? right) -> bool
+static Spinneret.EventSourcing.Testing.Conformance.Counting.operator !=(Spinneret.EventSourcing.Testing.Conformance.Counting? left, Spinneret.EventSourcing.Testing.Conformance.Counting? right) -> bool
+static Spinneret.EventSourcing.Testing.Conformance.Counting.operator ==(Spinneret.EventSourcing.Testing.Conformance.Counting? left, Spinneret.EventSourcing.Testing.Conformance.Counting? right) -> bool
+static Spinneret.EventSourcing.Testing.Conformance.EventStoreConformance.Cases() -> System.Collections.Generic.IEnumerable<Spinneret.EventSourcing.Testing.Conformance.ConformanceCase!>!
+static Spinneret.EventSourcing.Testing.Conformance.Incremented.operator !=(Spinneret.EventSourcing.Testing.Conformance.Incremented? left, Spinneret.EventSourcing.Testing.Conformance.Incremented? right) -> bool
+static Spinneret.EventSourcing.Testing.Conformance.Incremented.operator ==(Spinneret.EventSourcing.Testing.Conformance.Incremented? left, Spinneret.EventSourcing.Testing.Conformance.Incremented? right) -> bool
+static Spinneret.EventSourcing.Testing.Conformance.Reset.operator !=(Spinneret.EventSourcing.Testing.Conformance.Reset? left, Spinneret.EventSourcing.Testing.Conformance.Reset? right) -> bool
+static Spinneret.EventSourcing.Testing.Conformance.Reset.operator ==(Spinneret.EventSourcing.Testing.Conformance.Reset? left, Spinneret.EventSourcing.Testing.Conformance.Reset? right) -> bool
+static Spinneret.EventSourcing.Testing.Conformance.Untouched.operator !=(Spinneret.EventSourcing.Testing.Conformance.Untouched? left, Spinneret.EventSourcing.Testing.Conformance.Untouched? right) -> bool
+static Spinneret.EventSourcing.Testing.Conformance.Untouched.operator ==(Spinneret.EventSourcing.Testing.Conformance.Untouched? left, Spinneret.EventSourcing.Testing.Conformance.Untouched? right) -> bool
+static Spinneret.EventSourcing.Testing.EventCodecs.Problems<TEvent>(Spinneret.EventSourcing.IEventCodec<TEvent>! codec, System.Collections.Generic.IEnumerable<TEvent>! samples) -> System.Collections.Generic.IReadOnlyList<string!>!
+static Spinneret.EventSourcing.Testing.UnionCases.CaseOf<TUnion>(TUnion value) -> System.Type!
+static Spinneret.EventSourcing.Testing.UnionCases.Of<TUnion>() -> System.Collections.Generic.IReadOnlyList<System.Type!>!

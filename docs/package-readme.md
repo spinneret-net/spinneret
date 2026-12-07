@@ -21,6 +21,9 @@ A *spinneret* is the organ a spider uses to spin its web — different silks for
 | `Spinneret.Scheduler.Sql` | Relational scheduling, dispatched onto the SQL outbox in the same transaction |
 | `Spinneret.Scheduler.Mssql` | SQL Server storage for `Spinneret.Scheduler.Sql` |
 | `Spinneret.Scheduler.Postgres` | PostgreSQL storage for `Spinneret.Scheduler.Sql` |
+| `Spinneret.EventSourcing` | Event-sourced aggregates as deciders, with versioned codecs and a storage-neutral store |
+| `Spinneret.EventSourcing.Firestore` | Firestore event store committing read models and an outbox with each append |
+| `Spinneret.EventSourcing.Testing` | In-memory event store and the conformance cases every store adapter passes |
 | `Spinneret.ViewModel` | MVVM for Blazor: typed two-way bindings with validation state |
 | `Spinneret.View` | Blazor views that resolve their view model from DI |
 

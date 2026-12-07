@@ -17,7 +17,7 @@
 
 A **spinneret** is the organ a spider uses to spin its web. It doesn't extrude one thread — it produces different silks for different jobs: dragline for the frame, radials that carry every signal, sticky spiral to catch what flies in, egg-sac silk to keep things safe until they hatch.
 
-**Spinneret** is that organ for .NET: small, sharply focused packages that spin the threads a serious application hangs from — results, requests, validation, queues, schedules, and a Blazor MVVM layer. Infrastructure-specific implementations stay at the edges. Use one thread, or weave them all.
+**Spinneret** is that organ for .NET: small, sharply focused packages that spin the threads a serious application hangs from — results, requests, validation, queues, schedules, event-sourced aggregates, and a Blazor MVVM layer. Infrastructure-specific implementations stay at the edges. Use one thread, or weave them all.
 
 ## Why Spinneret
 
@@ -62,6 +62,14 @@ Pick the core package for what you need, then add one package per piece of infra
 | `Spinneret.Scheduler.Postgres` | PostgreSQL dialect for `Spinneret.Scheduler.Sql`. |
 | `Spinneret.Scheduler.Firestore` | Job storage in Firestore, dispatched transactionally. |
 | `Spinneret.Scheduler.AspNetCore` | An authorized endpoint that runs one sweep per request, for hosts woken by an external cron instead of a timer. |
+
+**Event sourcing**
+
+| Package | What it does |
+|---|---|
+| `Spinneret.EventSourcing` | Aggregates as deciders: a pure fold and pure decisions, versioned event codecs, stream budgets and a storage-neutral store. |
+| `Spinneret.EventSourcing.Firestore` | The store in Firestore. Each append commits with its read models and any participant, such as an outbox row, in one transaction. |
+| `Spinneret.EventSourcing.Testing` | An in-memory store, a codec round-trip check, and the conformance cases every store adapter passes. |
 
 **Blazor**
 
@@ -241,6 +249,24 @@ Installing happens in the background and retries with capped, jittered backoff u
 
 The scheduler itself is infrastructure-agnostic. `Spinneret.Scheduler.Firestore` provides Firestore-backed scheduling, while `Spinneret.Scheduler.Mssql` and `Spinneret.Scheduler.Postgres` keep jobs beside the SQL outbox and commit each due job's booking with its enqueue. The job declaration and application-facing scheduling model stay the same, composed with `services.AddScheduler(s => s.UseMssqlStorage(config).UseInHostSweeper())`. Firestore scheduling depends only on the core queue, so it runs with any queue composition; SQL scheduling needs the queue's storage in the same database, whichever delivery drains it. What each package needs is documented per package under **[docs/](docs/README.md)**.
 
+### The silk record — `Spinneret.EventSourcing`
+
+Shared data that others must see change, and be able to undo, is kept as the events that changed it. An aggregate is a fold and a set of pure decisions; the store folds the stream, asks the decision, and appends what it answers — with the read models, in one transaction:
+
+```csharp
+public static Decision<TaskEvent, TaskError> Complete(Versioned<TaskState> task, long expectedVersion) =>
+    task.State switch
+    {
+        _ when task.Version != expectedVersion => TaskError.ChangedMeanwhile,   // refuse
+        Done => [],                                                           // change nothing
+        Open => [new Completed()]                                             // append
+    };
+
+var result = await store.ExecuteAsync<TaskError>(key, task => Complete(task, version), ct);
+```
+
+Read models fold the same events on their own and never see the aggregate's state, so the write side and the read side change shape independently. See **[event-sourcing.md](docs/event-sourcing.md)** and **[event-sourcing-firestore.md](docs/event-sourcing-firestore.md)**.
+
 ### The hub — `Spinneret.View` + `Spinneret.ViewModel`
 
 Blazor components that receive a view model from DI instead of building their own state, with an explicit lifecycle and app-wide refresh coordination. Wire it up once:
@@ -309,6 +335,9 @@ graph BT
   SchedulerMssql["Spinneret.Scheduler.Mssql"] --> SchedulerSql & QueueMssql
   SchedulerPostgres["Spinneret.Scheduler.Postgres"] --> SchedulerSql & QueuePostgres
   SchedulerAspNetCore["Spinneret.Scheduler.AspNetCore"] --> Scheduler
+  EventSourcing["Spinneret.EventSourcing"] --> Functional
+  EventSourcingFirestore["Spinneret.EventSourcing.Firestore"] --> EventSourcing
+  EventSourcingTesting["Spinneret.EventSourcing.Testing"] --> EventSourcing
   ViewModel["Spinneret.ViewModel"] --> Functional & Parsing
   View["Spinneret.View"] --> ViewModel
 ```

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <NoWarn>$(NoWarn);CS8524</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Spinneret.Functional\Spinneret.Functional.csproj" />
+    </ItemGroup>
+
+    <PropertyGroup>
+        <Description>Event-sourced aggregates as deciders: a pure decide and evolve per aggregate, versioned event codecs, stream budgets and a storage-neutral event store port.</Description>
+        <PackageTags>$(PackageTags) event-sourcing cqrs decider aggregate</PackageTags>
+    </PropertyGroup>
+
+</Project>

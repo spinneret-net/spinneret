@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Testcontainers.Firestore" Version="4.16.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Spinneret.EventSourcing.Firestore\Spinneret.EventSourcing.Firestore.csproj" />
+    <ProjectReference Include="..\..\src\Spinneret.EventSourcing.Testing\Spinneret.EventSourcing.Testing.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Spinneret.Testing\Spinneret.Testing.csproj" />
+    <Using Include="Spinneret.Testing" />
+  </ItemGroup>
+
+</Project>

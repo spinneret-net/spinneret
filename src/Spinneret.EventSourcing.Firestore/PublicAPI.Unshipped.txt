@@ -1,0 +1,26 @@
+#nullable enable
+Microsoft.Extensions.DependencyInjection.FirestoreEventStoreServiceCollectionExtensions
+Spinneret.EventSourcing.Firestore.FirestoreEventStore<TAggregate, TKey, TState, TEvent>
+Spinneret.EventSourcing.Firestore.FirestoreEventStore<TAggregate, TKey, TState, TEvent>.ExecuteAsync<TError>(TKey key, System.Func<Spinneret.EventSourcing.Versioned<TState>!, Spinneret.EventSourcing.Decision<TEvent, TError>>! decide, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<Spinneret.Functional.Result<Spinneret.EventSourcing.Versioned<TState>!, TError>!>!
+Spinneret.EventSourcing.Firestore.FirestoreEventStore<TAggregate, TKey, TState, TEvent>.FirestoreEventStore(Google.Cloud.Firestore.FirestoreDb! db, Spinneret.EventSourcing.Firestore.IFirestoreStreamLayout<TKey>! layout, Spinneret.EventSourcing.IEventCodec<TEvent>! codec, System.Collections.Generic.IEnumerable<Spinneret.EventSourcing.Firestore.IFirestoreProjection<TKey, TEvent>!>! projections, System.Collections.Generic.IEnumerable<Spinneret.EventSourcing.Firestore.IFirestoreStreamParticipant<TKey, TState, TEvent>!>! participants, Microsoft.Extensions.Logging.ILogger<Spinneret.EventSourcing.Firestore.FirestoreEventStore<TAggregate, TKey, TState, TEvent>!>! logger) -> void
+Spinneret.EventSourcing.Firestore.FirestoreEventStore<TAggregate, TKey, TState, TEvent>.LoadAsync(TKey key, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<Spinneret.EventSourcing.Versioned<TState>!>!
+Spinneret.EventSourcing.Firestore.FirestoreEventStore<TAggregate, TKey, TState, TEvent>.PurgeAsync(TKey key, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
+Spinneret.EventSourcing.Firestore.FirestoreEventStore<TAggregate, TKey, TState, TEvent>.ReadAsync(TKey key, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Spinneret.EventSourcing.Recorded<TEvent>!>!>!
+Spinneret.EventSourcing.Firestore.FirestoreEventStore<TAggregate, TKey, TState, TEvent>.RebuildAsync(TKey key, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
+Spinneret.EventSourcing.Firestore.FirestoreEventStoreBuilder<TAggregate, TKey, TState, TEvent>
+Spinneret.EventSourcing.Firestore.FirestoreEventStoreBuilder<TAggregate, TKey, TState, TEvent>.AddParticipant<TParticipant>() -> Spinneret.EventSourcing.Firestore.FirestoreEventStoreBuilder<TAggregate, TKey, TState, TEvent>!
+Spinneret.EventSourcing.Firestore.FirestoreEventStoreBuilder<TAggregate, TKey, TState, TEvent>.AddProjection<TProjection>() -> Spinneret.EventSourcing.Firestore.FirestoreEventStoreBuilder<TAggregate, TKey, TState, TEvent>!
+Spinneret.EventSourcing.Firestore.FirestoreEventStoreBuilder<TAggregate, TKey, TState, TEvent>.FirestoreEventStoreBuilder(Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> void
+Spinneret.EventSourcing.Firestore.FirestoreEventStoreBuilder<TAggregate, TKey, TState, TEvent>.UseCodec<TCodec>() -> Spinneret.EventSourcing.Firestore.FirestoreEventStoreBuilder<TAggregate, TKey, TState, TEvent>!
+Spinneret.EventSourcing.Firestore.FirestoreEventStoreBuilder<TAggregate, TKey, TState, TEvent>.UseLayout<TLayout>() -> Spinneret.EventSourcing.Firestore.FirestoreEventStoreBuilder<TAggregate, TKey, TState, TEvent>!
+Spinneret.EventSourcing.Firestore.IFirestoreProjection<TKey, TEvent>
+Spinneret.EventSourcing.Firestore.IFirestoreProjection<TKey, TEvent>.Document(Google.Cloud.Firestore.FirestoreDb! db, TKey key) -> Google.Cloud.Firestore.DocumentReference!
+Spinneret.EventSourcing.Firestore.IFirestoreProjection<TKey, TEvent>.Name.get -> string!
+Spinneret.EventSourcing.Firestore.IFirestoreProjection<TKey, TEvent>.Project(TKey key, System.Collections.Generic.IReadOnlyList<Spinneret.EventSourcing.Recorded<TEvent>!>! history) -> object?
+Spinneret.EventSourcing.Firestore.IFirestoreProjection<TKey, TEvent>.Version.get -> int
+Spinneret.EventSourcing.Firestore.IFirestoreStreamLayout<TKey>
+Spinneret.EventSourcing.Firestore.IFirestoreStreamLayout<TKey>.Stream(Google.Cloud.Firestore.FirestoreDb! db, TKey key) -> Google.Cloud.Firestore.DocumentReference!
+Spinneret.EventSourcing.Firestore.IFirestoreStreamParticipant<TKey, TState, TEvent>
+Spinneret.EventSourcing.Firestore.IFirestoreStreamParticipant<TKey, TState, TEvent>.Participate(Google.Cloud.Firestore.Transaction! transaction, Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>! change) -> System.Func<System.Threading.CancellationToken, System.Threading.Tasks.Task!>?
+static Microsoft.Extensions.DependencyInjection.FirestoreEventStoreServiceCollectionExtensions.AddFirestoreEventStore<TAggregate, TKey, TState, TEvent>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Spinneret.EventSourcing.Firestore.FirestoreEventStoreBuilder<TAggregate, TKey, TState, TEvent>!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Microsoft.Extensions.DependencyInjection.FirestoreEventStoreServiceCollectionExtensions.ProjectionsOf<TAggregate, TKey, TEvent>(this System.IServiceProvider! provider) -> System.Collections.Generic.IEnumerable<Spinneret.EventSourcing.Firestore.IFirestoreProjection<TKey, TEvent>!>!
