@@ -18,7 +18,8 @@ public interface IFirestoreProjection<in TKey, TEvent>
 
     DocumentReference Document(FirestoreDb db, TKey key);
 
-    /// <param name="current">The document as of the events before <paramref name="events"/>; null to fold from none.</param>
+    /// <summary>Applies <paramref name="events"/> to <paramref name="current"/>, the document as of the events before them.</summary>
+    /// <remarks>A null <paramref name="current"/> folds from no read model at all.</remarks>
     /// <returns>The document to store, a <c>[FirestoreData]</c> object, or null to delete it.</returns>
     object? Apply(TKey key, DocumentSnapshot? current, IReadOnlyList<Recorded<TEvent>> events);
 }
