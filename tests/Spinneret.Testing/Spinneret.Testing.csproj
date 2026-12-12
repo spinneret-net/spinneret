@@ -6,12 +6,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="TUnit.Core" Version="1.85.0" />
-    <PackageReference Include="Testcontainers.MsSql" Version="4.16.0" />
-    <PackageReference Include="Testcontainers.PostgreSql" Version="4.16.0" />
-    <PackageReference Include="Testcontainers.Firestore" Version="4.16.0" />
-    <PackageReference Include="Google.Cloud.Firestore" Version="4.6.0" />
-    <PackageReference Include="Google.Cloud.Tasks.V2" Version="3.7.0" />
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="Testcontainers.MsSql" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+    <PackageReference Include="Testcontainers.Firestore" />
+    <PackageReference Include="Google.Cloud.Firestore" />
+    <PackageReference Include="Google.Cloud.Tasks.V2" />
   </ItemGroup>
 
   <ItemGroup>

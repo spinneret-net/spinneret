@@ -15,7 +15,7 @@
 
     <ItemGroup>
         <!-- Used by the public API; don't rely on transitive references. -->
-        <PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="11.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Localization.Abstractions" />
     </ItemGroup>
 
     <ItemGroup>
