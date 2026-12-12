@@ -2,7 +2,10 @@ using Google.Cloud.Firestore;
 
 namespace Spinneret.EventSourcing.Firestore;
 
-/// <remarks>Every write to a stream reads and writes its head, which is what makes two concurrent appends conflict.</remarks>
+/// <remarks>
+/// Every write reads and writes its head, which is what makes two concurrent appends conflict. The head is written
+/// whole, so a writer that knows nothing of a field drops it, and a field missing from a head is never trusted.
+/// </remarks>
 [FirestoreData]
 internal sealed class StreamHeadDocument
 {
@@ -17,6 +20,31 @@ internal sealed class StreamHeadDocument
 
     [FirestoreProperty(Fields.Purging)]
     public required bool Purging { get; set; }
+
+    /// <remarks>What every event of the stream takes stored, kept with the snapshot; null on a head written without one.</remarks>
+    [FirestoreProperty("storedBytes")]
+    public required long? StoredBytes { get; set; }
+
+    [FirestoreProperty("snapshot")]
+    public required SnapshotDocument? Snapshot { get; set; }
+
+    /// <summary>The version of each projection that wrote its read model as of <see cref="Version"/>.</summary>
+    [FirestoreProperty("projections")]
+    public required Dictionary<string, int>? Projections { get; set; }
+}
+
+/// <summary>The aggregate's state as of <see cref="StreamVersion"/>, encoded by the state codec of <see cref="CodecVersion"/>.</summary>
+[FirestoreData]
+internal sealed class SnapshotDocument
+{
+    [FirestoreProperty("streamVersion")]
+    public required long StreamVersion { get; set; }
+
+    [FirestoreProperty("codecVersion")]
+    public required int CodecVersion { get; set; }
+
+    [FirestoreProperty("data")]
+    public required string Data { get; set; }
 }
 
 [FirestoreData]

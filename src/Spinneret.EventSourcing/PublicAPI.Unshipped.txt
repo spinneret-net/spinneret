@@ -1,25 +1,4 @@
 #nullable enable
-abstract Spinneret.EventSourcing.JsonEventCodec<TEvent>.Decode(Spinneret.EventSourcing.EncodedEvent! encoded) -> TEvent
-abstract Spinneret.EventSourcing.JsonEventCodec<TEvent>.Encode(TEvent event) -> Spinneret.EventSourcing.EncodedEvent!
-const Spinneret.EventSourcing.EventSourcingDiagnostics.ActivitySourceName = "Spinneret.EventSourcing" -> string!
-override Spinneret.EventSourcing.EncodedEvent.Equals(object? obj) -> bool
-override Spinneret.EventSourcing.EncodedEvent.GetHashCode() -> int
-override Spinneret.EventSourcing.EncodedEvent.ToString() -> string!
-override Spinneret.EventSourcing.Recorded<TEvent>.Equals(object? obj) -> bool
-override Spinneret.EventSourcing.Recorded<TEvent>.GetHashCode() -> int
-override Spinneret.EventSourcing.Recorded<TEvent>.ToString() -> string!
-override Spinneret.EventSourcing.StreamBudget.Equals(object? obj) -> bool
-override Spinneret.EventSourcing.StreamBudget.GetHashCode() -> int
-override Spinneret.EventSourcing.StreamBudget.ToString() -> string!
-override Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>.Equals(object? obj) -> bool
-override Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>.GetHashCode() -> int
-override Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>.ToString() -> string!
-override Spinneret.EventSourcing.StreamStep<TState, TEvent>.Equals(object? obj) -> bool
-override Spinneret.EventSourcing.StreamStep<TState, TEvent>.GetHashCode() -> int
-override Spinneret.EventSourcing.StreamStep<TState, TEvent>.ToString() -> string!
-override Spinneret.EventSourcing.Versioned<TState>.Equals(object? obj) -> bool
-override Spinneret.EventSourcing.Versioned<TState>.GetHashCode() -> int
-override Spinneret.EventSourcing.Versioned<TState>.ToString() -> string!
 Spinneret.EventSourcing.Aggregate
 Spinneret.EventSourcing.Decision
 Spinneret.EventSourcing.Decision<TEvent, TError>
@@ -42,18 +21,28 @@ Spinneret.EventSourcing.EventSourcingDiagnostics
 Spinneret.EventSourcing.IAggregate<TState, TEvent>
 Spinneret.EventSourcing.IAggregate<TState, TEvent>.Evolve(TState state, TEvent event) -> TState
 Spinneret.EventSourcing.IAggregate<TState, TEvent>.Initial.get -> TState
+Spinneret.EventSourcing.IDecisionView<TSelf, TEvent>
+Spinneret.EventSourcing.IDecisionView<TSelf, TEvent>.Evolve(Spinneret.EventSourcing.Recorded<TEvent>! recorded) -> TSelf
+Spinneret.EventSourcing.IDecisionView<TSelf, TEvent>.Initial.get -> TSelf
 Spinneret.EventSourcing.IEventCodec<TEvent>
 Spinneret.EventSourcing.IEventCodec<TEvent>.Decode(Spinneret.EventSourcing.EncodedEvent! encoded) -> TEvent
 Spinneret.EventSourcing.IEventCodec<TEvent>.Encode(TEvent event) -> Spinneret.EventSourcing.EncodedEvent!
 Spinneret.EventSourcing.IEventStore<TKey, TState, TEvent>
 Spinneret.EventSourcing.IEventStore<TKey, TState, TEvent>.ExecuteAsync<TError>(TKey key, System.Func<Spinneret.EventSourcing.Versioned<TState>!, Spinneret.EventSourcing.Decision<TEvent, TError>>! decide, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<Spinneret.Functional.Result<Spinneret.EventSourcing.Versioned<TState>!, TError>!>!
+Spinneret.EventSourcing.IEventStore<TKey, TState, TEvent>.ExecuteAsync<TView, TError>(TKey key, System.Func<Spinneret.EventSourcing.Versioned<TState>!, TView, Spinneret.EventSourcing.Decision<TEvent, TError>>! decide, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<Spinneret.Functional.Result<Spinneret.EventSourcing.Versioned<TState>!, TError>!>!
 Spinneret.EventSourcing.IEventStore<TKey, TState, TEvent>.LoadAsync(TKey key, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<Spinneret.EventSourcing.Versioned<TState>!>!
 Spinneret.EventSourcing.IEventStore<TKey, TState, TEvent>.PurgeAsync(TKey key, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
 Spinneret.EventSourcing.IEventStore<TKey, TState, TEvent>.RebuildAsync(TKey key, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
 Spinneret.EventSourcing.IEventStreamReader<TKey, TEvent>
 Spinneret.EventSourcing.IEventStreamReader<TKey, TEvent>.ReadAsync(TKey key, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Spinneret.EventSourcing.Recorded<TEvent>!>!>!
+Spinneret.EventSourcing.IStateCodec<TState>
+Spinneret.EventSourcing.IStateCodec<TState>.Decode(string! data) -> TState
+Spinneret.EventSourcing.IStateCodec<TState>.Encode(TState state) -> string!
+Spinneret.EventSourcing.IStateCodec<TState>.Version.get -> int
 Spinneret.EventSourcing.JsonEventCodec<TEvent>
 Spinneret.EventSourcing.JsonEventCodec<TEvent>.JsonEventCodec() -> void
+Spinneret.EventSourcing.JsonStateCodec<TState>
+Spinneret.EventSourcing.JsonStateCodec<TState>.JsonStateCodec() -> void
 Spinneret.EventSourcing.Recorded<TEvent>
 Spinneret.EventSourcing.Recorded<TEvent>.<Clone>$() -> Spinneret.EventSourcing.Recorded<TEvent>!
 Spinneret.EventSourcing.Recorded<TEvent>.Deconstruct(out long Version, out TEvent Event) -> void
@@ -63,19 +52,18 @@ Spinneret.EventSourcing.Recorded<TEvent>.Event.init -> void
 Spinneret.EventSourcing.Recorded<TEvent>.Recorded(long Version, TEvent Event) -> void
 Spinneret.EventSourcing.Recorded<TEvent>.Version.get -> long
 Spinneret.EventSourcing.Recorded<TEvent>.Version.init -> void
+Spinneret.EventSourcing.StreamAlarm
+Spinneret.EventSourcing.StreamAlarm.<Clone>$() -> Spinneret.EventSourcing.StreamAlarm!
+Spinneret.EventSourcing.StreamAlarm.Deconstruct(out long MaxEvents, out long MaxStoredBytes) -> void
+Spinneret.EventSourcing.StreamAlarm.Equals(Spinneret.EventSourcing.StreamAlarm? other) -> bool
+Spinneret.EventSourcing.StreamAlarm.IsCrossedBy<TState>(Spinneret.EventSourcing.Versioned<TState>! before, Spinneret.EventSourcing.Versioned<TState>! after) -> bool
+Spinneret.EventSourcing.StreamAlarm.MaxEvents.get -> long
+Spinneret.EventSourcing.StreamAlarm.MaxEvents.init -> void
+Spinneret.EventSourcing.StreamAlarm.MaxStoredBytes.get -> long
+Spinneret.EventSourcing.StreamAlarm.MaxStoredBytes.init -> void
+Spinneret.EventSourcing.StreamAlarm.StreamAlarm(long MaxEvents, long MaxStoredBytes) -> void
 Spinneret.EventSourcing.StreamBeingPurgedException
 Spinneret.EventSourcing.StreamBeingPurgedException.StreamBeingPurgedException(string! stream) -> void
-Spinneret.EventSourcing.StreamBudget
-Spinneret.EventSourcing.StreamBudget.<Clone>$() -> Spinneret.EventSourcing.StreamBudget!
-Spinneret.EventSourcing.StreamBudget.Deconstruct(out long MaxEvents, out long MaxStoredBytes) -> void
-Spinneret.EventSourcing.StreamBudget.Equals(Spinneret.EventSourcing.StreamBudget? other) -> bool
-Spinneret.EventSourcing.StreamBudget.HasReserve<TState>(Spinneret.EventSourcing.Versioned<TState>! stream) -> bool
-Spinneret.EventSourcing.StreamBudget.HasRoom<TState>(Spinneret.EventSourcing.Versioned<TState>! stream) -> bool
-Spinneret.EventSourcing.StreamBudget.MaxEvents.get -> long
-Spinneret.EventSourcing.StreamBudget.MaxEvents.init -> void
-Spinneret.EventSourcing.StreamBudget.MaxStoredBytes.get -> long
-Spinneret.EventSourcing.StreamBudget.MaxStoredBytes.init -> void
-Spinneret.EventSourcing.StreamBudget.StreamBudget(long MaxEvents, long MaxStoredBytes) -> void
 Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>
 Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>.<Clone>$() -> Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>!
 Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>.After.get -> Spinneret.EventSourcing.Versioned<TState>!
@@ -112,10 +100,34 @@ Spinneret.EventSourcing.Versioned<TState>.StoredBytes.init -> void
 Spinneret.EventSourcing.Versioned<TState>.Version.get -> long
 Spinneret.EventSourcing.Versioned<TState>.Version.init -> void
 Spinneret.EventSourcing.Versioned<TState>.Versioned(TState State, long Version) -> void
-static readonly Spinneret.EventSourcing.EventSourcingDiagnostics.Source -> System.Diagnostics.ActivitySource!
+abstract Spinneret.EventSourcing.JsonEventCodec<TEvent>.Decode(Spinneret.EventSourcing.EncodedEvent! encoded) -> TEvent
+abstract Spinneret.EventSourcing.JsonEventCodec<TEvent>.Encode(TEvent event) -> Spinneret.EventSourcing.EncodedEvent!
+abstract Spinneret.EventSourcing.JsonStateCodec<TState>.Decode(string! data) -> TState
+abstract Spinneret.EventSourcing.JsonStateCodec<TState>.Encode(TState state) -> string!
+abstract Spinneret.EventSourcing.JsonStateCodec<TState>.Version.get -> int
+const Spinneret.EventSourcing.EventSourcingDiagnostics.ActivitySourceName = "Spinneret.EventSourcing" -> string!
+override Spinneret.EventSourcing.EncodedEvent.Equals(object? obj) -> bool
+override Spinneret.EventSourcing.EncodedEvent.GetHashCode() -> int
+override Spinneret.EventSourcing.EncodedEvent.ToString() -> string!
+override Spinneret.EventSourcing.Recorded<TEvent>.Equals(object? obj) -> bool
+override Spinneret.EventSourcing.Recorded<TEvent>.GetHashCode() -> int
+override Spinneret.EventSourcing.Recorded<TEvent>.ToString() -> string!
+override Spinneret.EventSourcing.StreamAlarm.Equals(object? obj) -> bool
+override Spinneret.EventSourcing.StreamAlarm.GetHashCode() -> int
+override Spinneret.EventSourcing.StreamAlarm.ToString() -> string!
+override Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>.Equals(object? obj) -> bool
+override Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>.GetHashCode() -> int
+override Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>.ToString() -> string!
+override Spinneret.EventSourcing.StreamStep<TState, TEvent>.Equals(object? obj) -> bool
+override Spinneret.EventSourcing.StreamStep<TState, TEvent>.GetHashCode() -> int
+override Spinneret.EventSourcing.StreamStep<TState, TEvent>.ToString() -> string!
+override Spinneret.EventSourcing.Versioned<TState>.Equals(object? obj) -> bool
+override Spinneret.EventSourcing.Versioned<TState>.GetHashCode() -> int
+override Spinneret.EventSourcing.Versioned<TState>.ToString() -> string!
 static Spinneret.EventSourcing.Aggregate.Append<TAggregate, TKey, TState, TEvent>(TKey key, Spinneret.EventSourcing.Versioned<TState>! before, System.Collections.Generic.IReadOnlyList<TEvent>! events) -> Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>!
 static Spinneret.EventSourcing.Aggregate.Fold<TAggregate, TState, TEvent>(System.Collections.Generic.IEnumerable<Spinneret.EventSourcing.Recorded<TEvent>!>! history) -> Spinneret.EventSourcing.Versioned<TState>!
 static Spinneret.EventSourcing.Aggregate.Fold<TAggregate, TState, TEvent>(System.Collections.Generic.IEnumerable<TEvent>! events) -> Spinneret.EventSourcing.Versioned<TState>!
+static Spinneret.EventSourcing.Aggregate.View<TView, TEvent>(System.Collections.Generic.IEnumerable<Spinneret.EventSourcing.Recorded<TEvent>!>! history) -> TView
 static Spinneret.EventSourcing.Decision.Append<TEvent, TError>(System.Collections.Generic.IEnumerable<TEvent>! events) -> Spinneret.EventSourcing.Decision<TEvent, TError>
 static Spinneret.EventSourcing.Decision.Create<TEvent, TError>(System.ReadOnlySpan<TEvent> events) -> Spinneret.EventSourcing.Decision<TEvent, TError>
 static Spinneret.EventSourcing.Decision.Refuse<TEvent, TError>(TError error) -> Spinneret.EventSourcing.Decision<TEvent, TError>
@@ -125,13 +137,16 @@ static Spinneret.EventSourcing.EncodedEvent.operator ==(Spinneret.EventSourcing.
 static Spinneret.EventSourcing.JsonEventCodec<TEvent>.Encoded<TData>(string! type, TData data) -> Spinneret.EventSourcing.EncodedEvent!
 static Spinneret.EventSourcing.JsonEventCodec<TEvent>.Read<TData>(Spinneret.EventSourcing.EncodedEvent! encoded) -> TData
 static Spinneret.EventSourcing.JsonEventCodec<TEvent>.Unknown(Spinneret.EventSourcing.EncodedEvent! encoded) -> Spinneret.EventSourcing.UnknownEventTypeException!
+static Spinneret.EventSourcing.JsonStateCodec<TState>.Encoded<TData>(TData data) -> string!
+static Spinneret.EventSourcing.JsonStateCodec<TState>.Read<TData>(string! data) -> TData
 static Spinneret.EventSourcing.Recorded<TEvent>.operator !=(Spinneret.EventSourcing.Recorded<TEvent>? left, Spinneret.EventSourcing.Recorded<TEvent>? right) -> bool
 static Spinneret.EventSourcing.Recorded<TEvent>.operator ==(Spinneret.EventSourcing.Recorded<TEvent>? left, Spinneret.EventSourcing.Recorded<TEvent>? right) -> bool
-static Spinneret.EventSourcing.StreamBudget.operator !=(Spinneret.EventSourcing.StreamBudget? left, Spinneret.EventSourcing.StreamBudget? right) -> bool
-static Spinneret.EventSourcing.StreamBudget.operator ==(Spinneret.EventSourcing.StreamBudget? left, Spinneret.EventSourcing.StreamBudget? right) -> bool
+static Spinneret.EventSourcing.StreamAlarm.operator !=(Spinneret.EventSourcing.StreamAlarm? left, Spinneret.EventSourcing.StreamAlarm? right) -> bool
+static Spinneret.EventSourcing.StreamAlarm.operator ==(Spinneret.EventSourcing.StreamAlarm? left, Spinneret.EventSourcing.StreamAlarm? right) -> bool
 static Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>.operator !=(Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>? left, Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>? right) -> bool
 static Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>.operator ==(Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>? left, Spinneret.EventSourcing.StreamChange<TKey, TState, TEvent>? right) -> bool
 static Spinneret.EventSourcing.StreamStep<TState, TEvent>.operator !=(Spinneret.EventSourcing.StreamStep<TState, TEvent>? left, Spinneret.EventSourcing.StreamStep<TState, TEvent>? right) -> bool
 static Spinneret.EventSourcing.StreamStep<TState, TEvent>.operator ==(Spinneret.EventSourcing.StreamStep<TState, TEvent>? left, Spinneret.EventSourcing.StreamStep<TState, TEvent>? right) -> bool
 static Spinneret.EventSourcing.Versioned<TState>.operator !=(Spinneret.EventSourcing.Versioned<TState>? left, Spinneret.EventSourcing.Versioned<TState>? right) -> bool
 static Spinneret.EventSourcing.Versioned<TState>.operator ==(Spinneret.EventSourcing.Versioned<TState>? left, Spinneret.EventSourcing.Versioned<TState>? right) -> bool
+static readonly Spinneret.EventSourcing.EventSourcingDiagnostics.Source -> System.Diagnostics.ActivitySource!

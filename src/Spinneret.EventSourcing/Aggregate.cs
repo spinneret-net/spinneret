@@ -12,6 +12,10 @@ public static class Aggregate
         where TAggregate : IAggregate<TState, TEvent> =>
         Fold<TAggregate, TState, TEvent>(events.Select((@event, index) => new Recorded<TEvent>(index + 1, @event)));
 
+    public static TView View<TView, TEvent>(IEnumerable<Recorded<TEvent>> history)
+        where TView : IDecisionView<TView, TEvent> =>
+        history.Aggregate(TView.Initial, (view, recorded) => view.Evolve(recorded));
+
     /// <summary>The change appending <paramref name="events"/> to <paramref name="before"/> makes.</summary>
     public static StreamChange<TKey, TState, TEvent> Append<TAggregate, TKey, TState, TEvent>(
         TKey key, Versioned<TState> before, IReadOnlyList<TEvent> events)

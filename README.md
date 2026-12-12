@@ -67,7 +67,7 @@ Pick the core package for what you need, then add one package per piece of infra
 
 | Package | What it does |
 |---|---|
-| `Spinneret.EventSourcing` | Aggregates as deciders: a pure fold and pure decisions, versioned event codecs, stream budgets and a storage-neutral store. |
+| `Spinneret.EventSourcing` | Aggregates as deciders: a pure fold and pure decisions, versioned event codecs, snapshots, decision views, stream alarms and a storage-neutral store. |
 | `Spinneret.EventSourcing.Firestore` | The store in Firestore. Each append commits with its read models and any participant, such as an outbox row, in one transaction. |
 | `Spinneret.EventSourcing.Testing` | An in-memory store, a codec round-trip check, and the conformance cases every store adapter passes. |
 

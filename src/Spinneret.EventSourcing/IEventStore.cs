@@ -21,7 +21,8 @@ public interface IEventStore<TKey, TState, TEvent> : IEventStreamReader<TKey, TE
 
     /// <summary>
     /// Folds the stream, asks <paramref name="decide"/>, and appends what it decided together with the read models,
-    /// all in one transaction. A refusal or an empty decision writes nothing.
+    /// all in one transaction. A refusal or an empty decision writes nothing. A store may take the state from a
+    /// snapshot of the same fold rather than folding every event.
     /// </summary>
     /// <remarks>
     /// <paramref name="decide"/> may run more than once when a concurrent write wins, so it must be pure: do any I/O,
@@ -32,6 +33,17 @@ public interface IEventStore<TKey, TState, TEvent> : IEventStreamReader<TKey, TE
         TKey key,
         Func<Versioned<TState>, Decision<TEvent, TError>> decide,
         CancellationToken ct);
+
+    /// <summary>
+    /// As <see cref="ExecuteAsync{TError}"/>, and hands <paramref name="decide"/> a view folded from the stream's events
+    /// as well, read in the same transaction.
+    /// </summary>
+    /// <remarks>Reads the whole history, so keep it to the decisions that need more than the state holds.</remarks>
+    Task<Result<Versioned<TState>, TError>> ExecuteAsync<TView, TError>(
+        TKey key,
+        Func<Versioned<TState>, TView, Decision<TEvent, TError>> decide,
+        CancellationToken ct)
+        where TView : IDecisionView<TView, TEvent>;
 
     /// <summary>Writes the stream's read models again from its events, without notifying anything.</summary>
     Task RebuildAsync(TKey key, CancellationToken ct);

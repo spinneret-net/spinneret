@@ -8,12 +8,14 @@ namespace Spinneret.EventSourcing.Testing;
 /// encoded and decoded on every read, the way a real store does, so a test through this store also proves the codec
 /// and sees each stream's <see cref="Versioned{TState}.StoredBytes"/>; without one, they stay 0.
 /// <paramref name="project"/> plays the read models, handed the whole history after each write (null once the stream
-/// is purged), and <paramref name="onCommitted"/> the participants of a real store.
+/// is purged), and <paramref name="onCommitted"/> the participants of a real store. Given a state codec, every state a
+/// decision or a load sees has been through it, as a snapshot is, so a test through this store also proves that codec.
 /// </remarks>
 public sealed class InMemoryEventStore<TAggregate, TKey, TState, TEvent>(
     IEventCodec<TEvent>? codec = null,
     Action<TKey, IReadOnlyList<Recorded<TEvent>>?>? project = null,
-    Action<StreamChange<TKey, TState, TEvent>>? onCommitted = null)
+    Action<StreamChange<TKey, TState, TEvent>>? onCommitted = null,
+    IStateCodec<TState>? snapshots = null)
     : IEventStore<TKey, TState, TEvent>
     where TAggregate : IAggregate<TState, TEvent>
     where TKey : notnull
@@ -37,7 +39,15 @@ public sealed class InMemoryEventStore<TAggregate, TKey, TState, TEvent>(
     }
 
     public Task<Result<Versioned<TState>, TError>> ExecuteAsync<TError>(
-        TKey key, Func<Versioned<TState>, Decision<TEvent, TError>> decide, CancellationToken ct)
+        TKey key, Func<Versioned<TState>, Decision<TEvent, TError>> decide, CancellationToken ct) =>
+        Task.FromResult(Execute(key, decide));
+
+    public Task<Result<Versioned<TState>, TError>> ExecuteAsync<TView, TError>(
+        TKey key, Func<Versioned<TState>, TView, Decision<TEvent, TError>> decide, CancellationToken ct)
+        where TView : IDecisionView<TView, TEvent> =>
+        Task.FromResult(Execute<TError>(key, current => decide(current, Aggregate.View<TView, TEvent>(History(key)))));
+
+    private Result<Versioned<TState>, TError> Execute<TError>(TKey key, Func<Versioned<TState>, Decision<TEvent, TError>> decide)
     {
         StreamChange<TKey, TState, TEvent> change;
         lock (_gate)
@@ -45,16 +55,16 @@ public sealed class InMemoryEventStore<TAggregate, TKey, TState, TEvent>(
             var current = Load(key);
             var decision = decide(current);
             if (decision.IsRefused)
-                return Task.FromResult(Result<Versioned<TState>, TError>.Error(decision.Error));
+                return Result<Versioned<TState>, TError>.Error(decision.Error);
             if (decision.Events.Count == 0)
-                return Task.FromResult(Result<Versioned<TState>, TError>.Ok(current));
+                return Result<Versioned<TState>, TError>.Ok(current);
 
             change = Append(key, current, decision.Events);
             project?.Invoke(key, History(key));
         }
 
         onCommitted?.Invoke(change);
-        return Task.FromResult(Result<Versioned<TState>, TError>.Ok(change.After));
+        return Result<Versioned<TState>, TError>.Ok(change.After);
     }
 
     /// <summary>Appends the history a test starts from, past every rule: the read models see it, the participants do not.</summary>
@@ -99,8 +109,15 @@ public sealed class InMemoryEventStore<TAggregate, TKey, TState, TEvent>(
         return change with { After = change.After with { StoredBytes = StoredBytes(key) } };
     }
 
-    private Versioned<TState> Load(TKey key) =>
-        Aggregate.Fold<TAggregate, TState, TEvent>(History(key)) with { StoredBytes = StoredBytes(key) };
+    private Versioned<TState> Load(TKey key)
+    {
+        var folded = Aggregate.Fold<TAggregate, TState, TEvent>(History(key));
+        return folded with
+        {
+            State = snapshots is null || folded.Version == 0 ? folded.State : snapshots.Decode(snapshots.Encode(folded.State)),
+            StoredBytes = StoredBytes(key)
+        };
+    }
 
     private long StoredBytes(TKey key) =>
         _streams.TryGetValue(key, out var stored) ? stored.OfType<EncodedEvent>().Sum(encoded => encoded.StoredBytes) : 0;

@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using Google.Cloud.Firestore;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Spinneret.EventSourcing.Testing.Conformance;
 
@@ -13,22 +14,32 @@ internal sealed class CounterInFirestore : IEventStoreFixture
     public CounterInFirestore(
         FirestoreDb db,
         Func<CancellationToken, Task>? afterCommit = null,
-        IEnumerable<IFirestoreProjection<string, CounterEvent>>? projections = null)
+        IEnumerable<IFirestoreProjection<string, CounterEvent>>? projections = null,
+        IStateCodec<CounterState>? snapshots = null,
+        StreamAlarm? alarm = null,
+        ILogger<FirestoreEventStore<Counter, string, CounterState, CounterEvent>>? logger = null,
+        string? collections = null,
+        int projectionVersion = 1)
     {
         Db = db;
-        var suffix = Guid.NewGuid().ToString("N");
-        Layout = new CounterLayout($"counters-{suffix}");
-        Projection = new CounterProjection($"counter-views-{suffix}");
+        Collections = collections ?? Guid.NewGuid().ToString("N");
+        Layout = new CounterLayout($"counters-{Collections}");
+        Projection = new CounterProjection($"counter-views-{Collections}", projectionVersion);
         Store = new FirestoreEventStore<Counter, string, CounterState, CounterEvent>(
             Db,
             Layout,
             new CounterCodec(),
             projections ?? [Projection],
             [new RecordingParticipant(_committed, afterCommit)],
-            NullLogger<FirestoreEventStore<Counter, string, CounterState, CounterEvent>>.Instance);
+            logger ?? NullLogger<FirestoreEventStore<Counter, string, CounterState, CounterEvent>>.Instance,
+            snapshots,
+            alarm);
     }
 
     public FirestoreDb Db { get; }
+
+    /// <summary>What names this fixture's collections, for another fixture to share them.</summary>
+    public string Collections { get; }
 
     public CounterLayout Layout { get; }
 
@@ -52,19 +63,21 @@ internal sealed class CounterInFirestore : IEventStoreFixture
         public DocumentReference Stream(FirestoreDb db, string key) => db.Collection(collection).Document(key);
     }
 
-    public sealed class CounterProjection(string collection) : IFirestoreProjection<string, CounterEvent>
+    public sealed class CounterProjection(string collection, int version = 1)
+        : FirestoreProjection<string, CounterEvent, CounterView, CounterViewDocument>
     {
-        public string Name => "counter-views";
+        public override string Name => "counter-views";
 
-        public int Version => 1;
+        public override int Version => version;
 
-        public DocumentReference Document(FirestoreDb db, string key) => db.Collection(collection).Document(key);
+        public override DocumentReference Document(FirestoreDb db, string key) => db.Collection(collection).Document(key);
 
-        public object? Project(string key, IReadOnlyList<Recorded<CounterEvent>> history)
-        {
-            var view = CounterView.Of(history);
-            return new CounterViewDocument { Total = view.Total, Revision = view.Revision };
-        }
+        public override CounterView Evolve(string key, CounterView? model, Recorded<CounterEvent> recorded) =>
+            CounterView.Evolve(model, recorded);
+
+        public override CounterViewDocument ToDocument(CounterView model) => new() { Total = model.Total, Revision = model.Revision };
+
+        public override CounterView FromDocument(string key, CounterViewDocument document) => document.ToView();
     }
 
     private sealed class RecordingParticipant(
@@ -84,7 +97,7 @@ internal sealed class CounterInFirestore : IEventStoreFixture
 }
 
 [FirestoreData]
-internal sealed class CounterViewDocument
+public sealed class CounterViewDocument
 {
     [FirestoreProperty("total")]
     public required int Total { get; set; }

@@ -37,7 +37,8 @@ public class InMemoryEventStoreTests
                     else
                         _readModels.TryRemove(key, out _);
                 },
-                onCommitted: _committed.Enqueue);
+                onCommitted: _committed.Enqueue,
+                snapshots: new CounterStateCodec());
 
         public InMemoryEventStore<Counter, string, CounterState, CounterEvent> Store { get; }
 

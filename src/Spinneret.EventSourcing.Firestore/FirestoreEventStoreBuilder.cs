@@ -44,6 +44,21 @@ public sealed class FirestoreEventStoreBuilder<TAggregate, TKey, TState, TEvent>
         return this;
     }
 
+    /// <summary>Keeps a snapshot of the state on each stream's head, so a write folds no event.</summary>
+    public FirestoreEventStoreBuilder<TAggregate, TKey, TState, TEvent> UseSnapshots<TCodec>()
+        where TCodec : class, IStateCodec<TState>
+    {
+        services.AddKeyedSingleton<IStateCodec<TState>, TCodec>(Key);
+        return this;
+    }
+
+    /// <summary>Logs an error once a stream grows past either limit, refusing nothing.</summary>
+    public FirestoreEventStoreBuilder<TAggregate, TKey, TState, TEvent> AlarmAt(long maxEvents, long maxStoredBytes)
+    {
+        services.AddKeyedSingleton<StreamAlarm>(Key, new StreamAlarm(maxEvents, maxStoredBytes));
+        return this;
+    }
+
     internal void EnsureComplete()
     {
         if (!_hasLayout || !_hasCodec)

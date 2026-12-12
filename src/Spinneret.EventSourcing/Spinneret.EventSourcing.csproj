@@ -13,7 +13,7 @@
     </ItemGroup>
 
     <PropertyGroup>
-        <Description>Event-sourced aggregates as deciders: a pure decide and evolve per aggregate, versioned event codecs, stream budgets and a storage-neutral event store port.</Description>
+        <Description>Event-sourced aggregates as deciders: a pure decide and evolve per aggregate, versioned event codecs, snapshots, decision views, stream alarms and a storage-neutral event store port.</Description>
         <PackageTags>$(PackageTags) event-sourcing cqrs decider aggregate</PackageTags>
     </PropertyGroup>
 

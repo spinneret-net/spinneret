@@ -26,7 +26,9 @@ public static class FirestoreEventStoreServiceCollectionExtensions
                 provider.GetRequiredKeyedService<IEventCodec<TEvent>>(key),
                 provider.GetKeyedServices<IFirestoreProjection<TKey, TEvent>>(key),
                 provider.GetKeyedServices<IFirestoreStreamParticipant<TKey, TState, TEvent>>(key),
-                provider.GetRequiredService<ILogger<FirestoreEventStore<TAggregate, TKey, TState, TEvent>>>()));
+                provider.GetRequiredService<ILogger<FirestoreEventStore<TAggregate, TKey, TState, TEvent>>>(),
+                provider.GetKeyedService<IStateCodec<TState>>(key),
+                provider.GetKeyedService<StreamAlarm>(key)));
         services.AddSingleton<IEventStreamReader<TKey, TEvent>>(provider =>
             provider.GetRequiredService<IEventStore<TKey, TState, TEvent>>());
         return services;

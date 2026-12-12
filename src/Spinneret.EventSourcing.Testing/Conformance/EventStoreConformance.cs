@@ -125,6 +125,53 @@ public static class EventStoreConformance
             Expect.Equal(landed, fixture.Committed(key).Count, "committed changes");
         }),
 
+        new("A decision view folds every event the decision is made on", async fixture =>
+        {
+            var key = NewKey();
+            await Increment(fixture, key, 2, 5, 3);
+            await fixture.Store.ExecuteAsync<CounterError>(key, counter => Counter.ResetTo0(counter, 3), default);
+
+            var result = await fixture.Store.ExecuteAsync<CounterSteps, CounterError>(key, Counter.RepeatLargest, default);
+
+            Expect.Equal(5, Counter.Total(Expect.Ok(result).State), "total");
+            Expect.Equal("5:5", Describe((await fixture.Store.ReadAsync(key, default)).Skip(4)), "appended");
+        }),
+
+        new("A decision view refuses through the decision, and a stream never written has an empty view", async fixture =>
+        {
+            var key = NewKey();
+
+            var result = await fixture.Store.ExecuteAsync<CounterSteps, CounterError>(key, Counter.RepeatLargest, default);
+
+            Expect.Equal(CounterError.NothingToRepeat, Expect.Error(result), "error");
+            Expect.Equal(0L, (await fixture.Store.LoadAsync(key, default)).Version, "version");
+        }),
+
+        new("Concurrent decisions on a view each see every event before them", async fixture =>
+        {
+            var key = NewKey();
+
+            var outcomes = await Task.WhenAll(Enumerable.Range(0, 10).Select(async _ =>
+            {
+                try
+                {
+                    return (await fixture.Store.ExecuteAsync<CounterSteps, CounterError>(key, Counter.CountOn, default)).Match(_ => true, _ => false);
+                }
+                catch (Exception exception) when (exception is not ConformanceException)
+                {
+                    return false;
+                }
+            }));
+
+            var landed = outcomes.Count(ok => ok);
+            var history = await fixture.Store.ReadAsync(key, default);
+            Expect.True(landed > 0, "at least one concurrent write to land");
+            Expect.Equal(
+                string.Join(",", Enumerable.Range(1, landed).Select(step => $"{step}:{step}")),
+                Describe(history),
+                "history");
+        }),
+
         new("The read model follows every write", async fixture =>
         {
             var key = NewKey();
